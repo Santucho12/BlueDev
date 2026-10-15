@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-7 -5 220 220" role="img" aria-label="Dallas">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="62" y1="34" x2="128" y2="168">
+      <stop offset="0" stop-color="#22d3ff"/>
+      <stop offset=".36" stop-color="#6a3cff"/>
+      <stop offset=".7" stop-color="#ff2fb3"/>
+      <stop offset="1" stop-color="#ffa23c"/>
+    </linearGradient>
+  </defs>
+  <rect x="-7" y="-5" width="220" height="220" fill="#ffffff"/>
+  <circle cx="58" cy="50" r="12" fill="url(#g)"/>
+  <g fill="none" stroke="url(#g)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 165V86"/>
+    <path d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/>
+  </g>
+</svg>

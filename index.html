@@ -3,17 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="images/logo-vestra.png">
+    <link rel="icon" type="image/svg+xml" href="images/logo-dallas.svg">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dallas — Desarrollo de Software Premium</title>
+    <title>Dallas / Software</title>
     <meta name="description"
         content="Agencia de desarrollo de software premium. Creamos sitios web empresariales, sistemas internos y automatizaciones a medida para potenciar tu negocio.">
-    <link rel="stylesheet" href="style/global/styles.css?v=2">
-    <link rel="stylesheet" href="style/global/themeSystem.css">
-    <link rel="stylesheet" href="style/intro.css?v=2">
-    <link rel="stylesheet" href="style/navbar.css">
+    <link rel="stylesheet" href="style/global/styles.css?v=5">
+    <link rel="stylesheet" href="style/global/themeSystem.css?v=11">
+    <link rel="stylesheet" href="style/intro.css?v=34">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Raleway:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="style/navbar.css?v=149">
     <link rel="stylesheet" href="style/home.css?v=21">
-    <link rel="stylesheet" href="style/hero-redesign.css?v=8">
+    <link rel="stylesheet" href="style/hero-redesign.css?v=185">
     <link rel="stylesheet" href="style/services.css?v=14">
     <link rel="stylesheet" href="style/portfolio.css?v=4">
     <link rel="stylesheet" href="style/faq.css?v=3">
@@ -50,35 +51,85 @@
         window.scrollTo(0, 0);
     </script>
     <div id="cinematic-intro" aria-hidden="true">
-        <img src="images/logo-vestra-wordmark.png" alt="Dallas" class="intro-logo">
+        <svg class="intro-mark" viewBox="28 31 151 151" aria-hidden="true">
+            <defs>
+                <linearGradient id="introGrad" gradientUnits="userSpaceOnUse" x1="62" y1="34" x2="128" y2="168">
+                    <stop offset="0" stop-color="#22d3ff"/><stop offset=".36" stop-color="#6a3cff"/><stop offset=".7" stop-color="#ff2fb3"/><stop offset="1" stop-color="#ffa23c"/>
+                </linearGradient>
+            </defs>
+            <circle class="im-dot" cx="58" cy="50" r="12" fill="url(#introGrad)"/>
+            <g fill="none" stroke="url(#introGrad)" stroke-width="20" stroke-linecap="round">
+                <path class="im-stem" pathLength="1" d="M58 165V86"/>
+                <path class="im-arc" pathLength="1" d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/>
+            </g>
+            <g class="im-paint">
+                <circle cx="58" cy="50" r="12" fill="url(#introGrad)"/>
+                <g fill="none" stroke="url(#introGrad)" stroke-width="20" stroke-linecap="round">
+                    <path d="M58 165V86"/>
+                    <path d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/>
+                </g>
+            </g>
+        </svg>
     </div>
 
     <!-- Navbar -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="logo">
-                <a href="#inicio" aria-label="Volver al inicio"
-                    style="display: flex; align-items: center; text-decoration: none;">
-                    <img src="images/logo-vestra-wordmark.png" alt="Dallas" class="logo-wordmark">
+    <!-- Cinta de servicios arriba del navbar -->
+    <div class="hero-ticker" aria-label="Servicios">
+        <div class="hero-ticker-track"><span>Páginas web</span><span>Sistemas internos a medida</span><span>Aplicaciones</span><span>Páginas web</span><span>Sistemas internos a medida</span><span>Aplicaciones</span><span>Páginas web</span><span>Sistemas internos a medida</span><span>Aplicaciones</span><span>Páginas web</span><span>Sistemas internos a medida</span><span>Aplicaciones</span><span>Páginas web</span><span>Sistemas internos a medida</span><span>Aplicaciones</span><span>Páginas web</span><span>Sistemas internos a medida</span><span>Aplicaciones</span></div>
+    </div>
+
+    <!-- Navbar Premium Reestructurada -->
+    <nav class="navbar" id="mainNavbar" aria-label="Navegación principal">
+        <div class="container nav-capsule">
+            <!-- Izquierda: Brand & Studio Status -->
+            <div class="nav-brand-group">
+                <a href="#inicio" class="logo nav-logo" aria-label="Dallas Software — Volver al inicio">
+                    <div class="logo-mark">
+                        <img src="images/logo-dallas.svg" alt="Dallas Logo" class="logo-img">
+                        <span class="logo-aura" aria-hidden="true"></span>
+                    </div>
+                    <div class="logo-text-group">
+                        <span class="logo-text">Dallas</span>
+                        <span class="logo-badge">Software</span>
+                    </div>
                 </a>
             </div>
-            <button class="menu-toggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <div class="nav-right">
-                <ul class="nav-links">
-                    <li><a href="#inicio" data-i18n="nav.inicio">Inicio</a></li>
-                    <li><a href="#sobre-nosotros" data-i18n="nav.sobre">Sobre Nosotros</a></li>
-                    <li><a href="#servicios" data-i18n="nav.servicios">Servicios</a></li>
-                    <li><a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a></li>
-                </ul>
 
-                <!-- Selector de idioma -->
+            <!-- Centro: Links con Magnetic Pill Highlight -->
+            <div class="nav-links-wrapper">
+                <ul class="nav-links" id="navLinksList">
+                    <li class="nav-item">
+                        <a href="#inicio" class="nav-link active" data-i18n="nav.inicio">
+                            <span>Inicio</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#sobre-nosotros" class="nav-link" data-i18n="nav.sobre">
+                            <span>Nosotros</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#servicios" class="nav-link" data-i18n="nav.servicios">
+                            <span>Servicios</span>
+                            <span class="nav-sparkle-badge" aria-hidden="true">✦</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#portfolio" class="nav-link" data-i18n="nav.portfolio">
+                            <span>Portafolio</span>
+                        </a>
+                    </li>
+                </ul>
+                <!-- Píldora dinámica deslizante que sigue al cursor y al elemento activo -->
+                <div class="nav-floating-pill" id="navFloatingPill" aria-hidden="true"></div>
+            </div>
+
+            <!-- Derecha: Selector de Idioma, CTA Glow & Toggle Mobile -->
+            <div class="nav-actions-group">
+                <!-- Selector de idioma premium -->
                 <div class="lang-switcher" id="langSwitcher">
-                    <button class="lang-trigger" aria-haspopup="true" aria-expanded="false">
-                        <svg class="lang-globe" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    <button class="lang-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Cambiar idioma">
+                        <svg class="lang-globe" width="16" height="16" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10" />
                             <path d="M2 12h20" />
@@ -86,34 +137,129 @@
                                 d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                         </svg>
                         <span class="lang-current">ES</span>
-                        <svg class="lang-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 9l6 6 6-6" />
                         </svg>
                     </button>
                     <ul class="lang-menu" role="menu">
-                        <li><button class="lang-option" data-lang="es" role="menuitem">
-                                <svg class="lang-flag" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+                        <li class="lang-menu-title" aria-hidden="true">Idioma / Language</li>
+                        <li>
+                            <button class="lang-option active" data-lang="es" role="menuitem">
+                                <svg class="lang-flag" width="22" height="15" viewBox="0 0 20 14" aria-hidden="true">
                                     <rect width="20" height="14" rx="2" fill="#74acdf" />
                                     <rect y="4.66" width="20" height="4.66" fill="#fff" />
                                     <circle cx="10" cy="7" r="1.5" fill="#f6b40e" />
                                 </svg>
-                                <span>ES</span>
-                            </button></li>
-                        <li><button class="lang-option" data-lang="en" role="menuitem">
-                                <svg class="lang-flag" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+                                <div class="lang-info">
+                                    <span class="lang-name">Español</span>
+                                    <small class="lang-sub">Argentina / LATAM</small>
+                                </div>
+                                <span class="lang-check" aria-hidden="true">✓</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="lang-option" data-lang="en" role="menuitem">
+                                <svg class="lang-flag" width="22" height="15" viewBox="0 0 20 14" aria-hidden="true">
                                     <rect width="20" height="14" rx="2" fill="#012169" />
                                     <path d="M0 0l20 14M20 0L0 14" stroke="#fff" stroke-width="2.4" />
                                     <path d="M0 0l20 14M20 0L0 14" stroke="#c8102e" stroke-width="1.2" />
                                     <path d="M10 0v14M0 7h20" stroke="#fff" stroke-width="3.4" />
                                     <path d="M10 0v14M0 7h20" stroke="#c8102e" stroke-width="2" />
                                 </svg>
-                                <span>EN</span>
-                            </button></li>
+                                <div class="lang-info">
+                                    <span class="lang-name">English</span>
+                                    <small class="lang-sub">International / US</small>
+                                </div>
+                                <span class="lang-check" aria-hidden="true">✓</span>
+                            </button>
+                        </li>
                     </ul>
                 </div>
 
-                <a href="#comenzar" class="btn btn-primary nav-cta" data-i18n="nav.cta">Comenzar Proyecto</a>
+                <a href="#comenzar" class="btn btn-primary nav-cta" data-open-meet data-i18n="nav.cta">Agendar una reunión</a>
+
+                <!-- Hamburger Button Animado -->
+                <button class="menu-toggle" id="menuToggleBtn" aria-label="Abrir menú" aria-expanded="false">
+                    <span class="burger-lines">
+                        <span class="burger-bar bar-1"></span>
+                        <span class="burger-bar bar-2"></span>
+                        <span class="burger-bar bar-3"></span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Barra de progreso de lectura ultra-fina en el borde inferior -->
+            <div class="nav-progress-track" aria-hidden="true">
+                <div class="nav-progress-fill" id="navProgressFill"></div>
+            </div>
+        </div>
+
+        <!-- Mobile Sheet / Drawer Glassmorphism -->
+        <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" aria-hidden="true"></div>
+        <div class="mobile-drawer-sheet" id="mobileDrawerSheet" aria-hidden="true">
+            <div class="mobile-drawer-header">
+                <div class="mobile-drawer-logo">
+                    <img src="images/logo-dallas.svg" alt="Dallas" class="mobile-logo-img">
+                    <span class="mobile-logo-title">Dallas Studio</span>
+                </div>
+                <button class="mobile-drawer-close-btn" id="mobileDrawerCloseBtn" aria-label="Cerrar menú">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="mobile-drawer-content">
+                <ul class="mobile-drawer-links">
+                    <li style="--i: 0;">
+                        <a href="#inicio" class="mobile-drawer-link" data-i18n="nav.inicio">
+                            <span class="m-num">01</span>
+                            <span class="m-text">Inicio</span>
+                            <svg class="m-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        </a>
+                    </li>
+                    <li style="--i: 1;">
+                        <a href="#sobre-nosotros" class="mobile-drawer-link" data-i18n="nav.sobre">
+                            <span class="m-num">02</span>
+                            <span class="m-text">Nosotros</span>
+                            <svg class="m-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        </a>
+                    </li>
+                    <li style="--i: 2;">
+                        <a href="#servicios" class="mobile-drawer-link" data-i18n="nav.servicios">
+                            <span class="m-num">03</span>
+                            <span class="m-text">Servicios</span>
+                            <span class="m-tag">Popular</span>
+                            <svg class="m-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        </a>
+                    </li>
+                    <li style="--i: 3;">
+                        <a href="#portfolio" class="mobile-drawer-link" data-i18n="nav.portfolio">
+                            <span class="m-num">04</span>
+                            <span class="m-text">Portafolio</span>
+                            <svg class="m-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="mobile-drawer-bottom">
+                    <div class="mobile-lang-segmented">
+                        <span class="mobile-lang-label">Idioma:</span>
+                        <div class="mobile-lang-options">
+                            <button type="button" class="m-lang-btn active" data-lang="es">Español</button>
+                            <button type="button" class="m-lang-btn" data-lang="en">English</button>
+                        </div>
+                    </div>
+
+                    <a href="#comenzar" class="mobile-cta-btn" data-open-meet data-i18n="nav.cta">
+                        <span>Agendar una reunión</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                    </a>
+
+                    <div class="mobile-studio-badge">
+                        <span class="mobile-beacon-dot"></span>
+                        <span>Disponibles para proyectos en 2026</span>
+                    </div>
+                </div>
             </div>
         </div>
     </nav>
@@ -145,10 +291,6 @@
         <div class="container hero-content hero-grid">
             <!-- Columna izquierda: copy -->
             <div class="hero-copy">
-                <div class="hero-badge">
-                    <span class="hero-badge-dot"></span>
-                    <span data-i18n="hero.badge">AGENCIA DE DESARROLLO DE SOFTWARE</span>
-                </div>
 
                 <h1 class="hero-title">
                     <span class="title-line" data-i18n="hero.title1">CONVERTI TU IDEA EN </span>
@@ -158,25 +300,36 @@
 
 
 
-                <div class="hero-buttons">
-                    <a href="#comenzar" class="btn btn-primary" data-i18n="hero.btn1">COMENZAR PROYECTO</a>
-                    <a href="#servicios" class="btn btn-secondary" data-i18n="hero.btn2">VER SERVICIOS</a>
+<form class="hero-ask" id="heroAsk" autocomplete="off">
+                    <label for="heroAskInput" class="sr-only">Contanos tu idea</label>
+                    <input id="heroAskInput" type="text" placeholder="Contanos tu idea…" maxlength="200">
+                    <button type="submit">Enviar <svg class="ask-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+                </form>
+                <div class="hero-ask-chips">
+                    <button type="button" data-idea="Quiero una página web para ">Página web</button>
+                    <button type="button" data-idea="Quiero una aplicación para ">Aplicación</button>
+                    <button type="button" data-idea="Quiero un sistema interno para ">Sistema interno</button>
+                </div>
+                <div class="hero-proof">
+                    <span class="hero-proof-faces"><img src="images/clientes/bronx.png" alt="Bronx Beer Station"><img src="images/clientes/milanno.png" alt="Milanno"><img src="images/clientes/el-mundo-de-la-pizza.png?v=2" alt="El Mundo de la Pizza"><img src="images/clientes/signos.png?v=2" alt="Signos"></span>
+                    <span><b>+28 negocios</b> ya trabajan con nosotros</span>
                 </div>
             </div>
 
         </div>
 
-        <!-- Franja de confianza anclada abajo a la izquierda -->
-        <div class="hero-trust">
-            <span><span class="feature-dot"></span><span data-i18n="feature.1">+28 Proyectos Completados</span></span>
-            <span><span class="feature-dot"></span><span data-i18n="feature.2">100% CLIENTES SATISFECHOS</span></span>
-            <span><span class="feature-dot"></span><span data-i18n="feature.3">Soporte 24/7</span></span>
+        <!-- Isotipo protagonista a la derecha (desktop) -->
+        <div class="hero-mark">
+            <div class="hero-mark-halo" aria-hidden="true"></div>
+            <img aria-hidden="true" class="hero-mark-cast" src="images/logo-dallas.svg" alt="">
+            <img class="hero-mark-main" src="images/logo-dallas.svg" alt="">
         </div>
-
+        </div>
         <div class="scroll-indicator">
             <div class="mouse">
                 <div class="wheel"></div>
             </div>
+        </div>
         </div>
     </section>
 
@@ -231,6 +384,12 @@
                             entrega</span>
                     </li>
                 </ul>
+
+                <!-- Agendar reunión -->
+                <div class="about-meet">
+                    <p class="hero-meet-title">Agendá una reunión <span aria-hidden="true">/</span> 20 min, sin costo</p>
+                    <div class="hero-meet" id="heroMeet"></div>
+                </div>
             </div>
 
             <!-- Right Side: Stats & Graphics -->
@@ -1052,8 +1211,8 @@
             <div class="footer-modern-main">
                 <div class="footer-modern-brand" data-aos="fade-up" data-aos-delay="0">
                     <div class="footer-modern-logo">
-                        <img src="images/logo-vestra-wordmark.png" alt="Dallas"
-                            class="logo-wordmark footer-logo-wordmark">
+                        <img src="images/logo-dallas.svg" alt="" class="logo-img footer-logo-img">
+                        <span class="logo-text">Dallas</span>
                     </div>
                     <p class="footer-modern-claim" data-i18n="footer.claim">Desarrollamos webs, automatizaciones y
                         sistemas a medida para
@@ -1148,7 +1307,7 @@
     <div class="whatsapp-container">
         <span class="whatsapp-tooltip">
             <span class="whatsapp-tooltip-dot"></span>
-            <span data-i18n="wpp.tooltip">¿Cómo podemos ayudarte?</span>
+            <span data-i18n="wpp.tooltip">¡Hola! 👋 ¿Qué querés construir?</span><span class="wpp-meta" aria-hidden="true">ahora <svg viewBox="0 0 16 11" width="16" height="11"><path d="M11.07.65 4.6 7.1 1.92 4.4.9 5.4l3.7 3.7L12.1 1.66zM15.1.65 8.63 7.1l-.78-.78-1 1L8.63 9.1 16.1 1.66z" fill="#53bdeb"/></svg></span>
         </span>
         <a href="https://wa.me/5492914405674?text=Hola%2C%20quiero%20hablar%20sobre%20un%20proyecto" target="_blank"
             rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
@@ -1165,12 +1324,80 @@
     <!-- Libraries -->
     <script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
     <script src="js/globe.js?v=3"></script>
-    <script src="js/i18n.js?v=6"></script>
-    <script src="js/script.js?v=13"></script>
-    <script src="js/hero-spotlight.js"></script>
-    <script src="js/cinematic-intro.js"></script>
+    <script src="js/i18n.js?v=15"></script>
+    <script src="js/script.js?v=15"></script>
+    <script src="js/navbar.js?v=2"></script>
+    <script src="js/hero-spotlight.js?v=9"></script>
+    <script src="js/cinematic-intro.js?v=24"></script>
     <script src="js/swipe-btn.js"></script>
     <script src="js/proceso.js"></script>
+    <script>
+    (function () {
+        var form = document.getElementById('heroAsk');
+        if (!form) return;
+        var input = document.getElementById('heroAskInput');
+        document.querySelectorAll('.hero-ask-chips [data-idea]').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                input.value = chip.getAttribute('data-idea');
+                input.focus();
+                input.setSelectionRange(input.value.length, input.value.length);
+            });
+        });
+        // Sombra proyectada del título: copia del título que se re-crea al cambiar de idioma
+        var title = document.querySelector('.hero-split .hero-title');
+        if (title) {
+            var cast = document.createElement('div');
+            cast.className = 'hero-title-cast';
+            cast.setAttribute('aria-hidden', 'true');
+            title.parentNode.insertBefore(cast, title);
+            var syncCast = function () { cast.innerHTML = title.innerHTML; };
+            syncCast();
+            new MutationObserver(syncCast).observe(title, { childList: true, subtree: true, characterData: true });
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var idea = input.value.trim();
+            if (!idea) { input.focus(); return; }
+            var msg = 'Hola Dallas! ' + idea;
+            window.open('https://wa.me/5492914405674?text=' + encodeURIComponent(msg), '_blank');
+        });
+    })();
+    </script>
+    <!-- Redes sociales fijas a la derecha -->
+    <nav class="social-rail" aria-label="Redes sociales">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg>
+        </a>
+        <button type="button" class="social-rail-meet" aria-label="Agendar una reunión" data-open-meet>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14l2.2 2.2 4.6-4.6"/></svg>
+        </button>
+    </nav>
+
+    <!-- Panel para agendar reunión -->
+    <div class="meet-overlay" id="meetOverlay" hidden></div>
+    <aside class="meet-drawer" id="meetDrawer" role="dialog" aria-modal="true" aria-labelledby="meetTitle" hidden>
+        <button type="button" class="meet-close" id="meetClose" aria-label="Cerrar">✕</button>
+        <span class="meet-eyebrow">Reunión inicial · 20 min · online</span>
+        <h3 id="meetTitle">Elegí día y hora</h3>
+        <div class="meet-month">
+            <div class="meet-month-head">
+                <button type="button" id="meetPrev" aria-label="Mes anterior">‹</button>
+                <span id="meetMonthName"></span>
+                <button type="button" id="meetNext" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="meet-grid" id="meetGrid"></div>
+        </div>
+        <div class="meet-slots" id="meetSlots"></div>
+        <p class="meet-summary" id="meetSummary">Elegí un día disponible.</p>
+        <button type="button" class="meet-confirm" id="meetConfirm" disabled>Confirmar reunión</button>
+        <small class="meet-note">Te confirmamos por WhatsApp en minutos.</small>
+    </aside>
+
+    <script src="js/meet.js?v=7"></script>
 </body>
 
 </html>

@@ -44,16 +44,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (hasLenis) {
+    // Solo lerp (sin duration): con duration cada tick de rueda/trackpad reinicia un tween
+    // largo y el scroll queda pesado y con lag. En touch se deja el scroll NATIVO del
+    // navegador (sin syncTouch), que es lo más fluido en mobile.
     lenis = new window.Lenis({
-      duration: 2.2, // Increased from 1.25 for slower scroll
-      lerp: 0.045,   // Decreased from 0.085 for more inertia
+      lerp: 0.09,
       smoothWheel: true,
-      syncTouch: true, // en Lenis 1.1.x la opción es syncTouch, no smoothTouch
-      wheelMultiplier: 0.65, // Reduced for less aggressive scroll impulse
-      touchMultiplier: 0.8,
-      normalizeWheel: true,
+      wheelMultiplier: 0.9,
+      syncTouch: false,
     });
     window.__lenis = lenis; // expuesto para la intro cinematográfica
+    // La intro arranca antes de que exista Lenis → frenarlo acá; la intro lo reactiva al terminar.
+    if (document.documentElement.classList.contains('intro-active')) lenis.stop();
 
     if (hasGsap) {
       window.gsap.ticker.add(function (time) {
@@ -77,19 +79,25 @@ document.addEventListener('DOMContentLoaded', function () {
     // ── Teclado: flechas, PageUp/Down, Espacio, Home/End con scroll SUAVE ──
     // Lenis solo suaviza la rueda/trackpad; el teclado lo maneja el navegador (salto seco).
     // Interceptamos las teclas de scroll y las pasamos por Lenis.
-    const smoothEase = function (t) { return 1 - Math.pow(1 - t, 4); };
     window.addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      // Scroll bloqueado (intro cinematográfica) → no mover nada
+      if (lenis.isStopped) return;
       // No secuestrar el teclado cuando se escribe en un campo
-      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) {
+      const el = e.target;
+      const tag = (el && el.tagName) ? el.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable)) {
         return;
       }
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // Espacio sobre un botón/link debe activarlo, no scrollear
+      if (e.key === ' ' && el && el.closest && el.closest('button, a, summary, [role="button"]')) return;
 
       const viewport = window.innerHeight;
-      const maxY = document.documentElement.scrollHeight - viewport;
-      const current = window.pageYOffset;
-      const lineStep = 90;      // flechas ↑/↓
+      const maxY = lenis.limit;
+      // Partimos del DESTINO actual de Lenis (no de la posición en pantalla): así, al mantener
+      // la tecla apretada, las repeticiones se acumulan en vez de reiniciar la animación.
+      const current = lenis.targetScroll;
+      const lineStep = 110;     // flechas ↑/↓
       const pageStep = viewport * 0.9; // PageUp/Down y Espacio
       let destY = null;
 
@@ -106,8 +114,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       e.preventDefault();
       destY = Math.max(0, Math.min(maxY, destY));
-      if (typeof lenis.start === 'function') lenis.start();
-      lenis.scrollTo(destY, { duration: 0.8, easing: smoothEase });
+      lenis.scrollTo(destY, { lerp: 0.12 });
     }, { passive: false });
 
     // ── Barra de scroll (arrastre) ──
@@ -178,6 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
     anchor.addEventListener('click', function (e) {
       const href = this.getAttribute('href');
       if (href.length <= 1) return;
+      if (this.hasAttribute('data-open-meet')) return; // abre el panel de reunión, no scrollea
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();

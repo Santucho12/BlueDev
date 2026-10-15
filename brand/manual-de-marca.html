@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>Dallas · Manual de marca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap">
+<style>
+/* Layout: columna de rótulo a la izquierda + contenido a la derecha; las piezas de marca van en láminas con su propio fondo. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f4ff;
+  --fg: #141030;
+  --muted: #5b5778;
+  --line: #e1dcf8;
+  --accent: #6a3cff;
+  --no: #d92d4b;
+  --ok: #0f8a5f;
+  --grad: linear-gradient(135deg, #22d3ff 0%, #6a3cff 36%, #ff2fb3 70%, #ffa23c 100%);
+  --display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --util: 'Space Grotesk', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --word: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0930; --surface: #14113f; --fg: #f4f2ff; --muted: #aaa5d2;
+    --line: #2a2668; --accent: #a08bff; --no: #ff6b81; --ok: #4fd6a4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0930; --surface: #14113f; --fg: #f4f2ff; --muted: #aaa5d2;
+  --line: #2a2668; --accent: #a08bff; --no: #ff6b81; --ok: #4fd6a4;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; display: flex; flex-direction: column; gap: 72px; }
+p { margin: 0; max-width: 62ch; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+.label { font-family: var(--util); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+.spec { font-family: var(--util); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+/* Portada */
+.cover { display: flex; flex-direction: column; gap: 28px; padding-block: 24px 40px; border-bottom: 1px solid var(--line); }
+.cover-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cover-main { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.cover-main svg { width: 128px; height: 128px; flex: none; }
+.cover h1 { font-size: clamp(3rem, 9vw, 6.5rem); letter-spacing: -0.05em; line-height: 0.95; font-weight: 400; }
+.cover h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 500; padding-bottom: 0.08em; display: inline-block; }
+.bar { height: 6px; border-radius: 3px; background: var(--grad); }
+
+/* Secciones */
+section { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; }
+section > header { display: flex; flex-direction: column; gap: 8px; align-self: start; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); }
+section > header h2 { font-size: 1.75rem; }
+.content { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.block h3 { font-size: 1.2rem; letter-spacing: -0.02em; }
+@media (max-width: 820px) {
+  section { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  section > header { position: static; }
+  .wrap { gap: 56px; }
+}
+
+/* Láminas de logo */
+.plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.plate { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.plate-art { aspect-ratio: 1; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+.plate-art svg { width: 62%; height: 62%; }
+.on-night { background: #0b0930; color: #ffffff; }
+.on-white { background: #ffffff; color: #141030; }
+.on-check {
+  background-color: var(--bg);
+  background-image: linear-gradient(45deg, var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%), linear-gradient(45deg, var(--line) 25%, transparent 25%, transparent 75%, var(--line) 75%);
+  background-size: 20px 20px; background-position: 0 0, 10px 10px;
+}
+.plate b { font-weight: 600; }
+.plate .spec { color: var(--muted); overflow-wrap: anywhere; }
+
+.figure { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 20px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: center; }
+.figure svg { width: 100%; height: auto; display: block; }
+.figure ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 640px) { .figure { grid-template-columns: minmax(0, 1fr); } }
+
+.lockups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.lockup { border-radius: 6px; border: 1px solid var(--line); padding: 36px 24px; display: flex; align-items: center; justify-content: center; gap: 0.3em; font-family: var(--word); font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.01em; min-width: 0; }
+.lockup svg { height: 1.25em; width: 1.25em; flex: none; }
+.lockup.caps { letter-spacing: 0.04em; }
+.lockup.stack { flex-direction: column; gap: 0.35em; font-size: 1.7rem; }
+.lockup.stack svg { height: 2.6em; width: 2.6em; }
+
+.sizes { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+.sizes div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+/* Color */
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.swatch { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.chip { height: 120px; border-radius: 6px; border: 1px solid var(--line); }
+.swatch b { font-weight: 600; }
+.swatch dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; color: var(--muted); }
+.swatch dt, .swatch dd { margin: 0; }
+.copy { font: inherit; font-family: var(--util); font-size: 13px; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer; align-self: flex-start; }
+.copy:hover { border-color: var(--accent); }
+.copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gradbox { height: 150px; border-radius: 6px; background: var(--grad); position: relative; }
+.stops { display: grid; grid-template-columns: repeat(4, 1fr); color: var(--muted); }
+.stops span:nth-child(2) { padding-left: 22%; }
+.stops span:nth-child(3) { text-align: right; padding-right: 22%; }
+.stops span:nth-child(4) { text-align: right; }
+.tscroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--util); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+td.num { font-family: var(--util); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid var(--line); }
+.yes { color: var(--ok); } .nope { color: var(--no); }
+
+/* Tipografía */
+.types { display: flex; flex-direction: column; }
+.type { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 20px; padding-block: 22px; border-top: 1px solid var(--line); align-items: baseline; }
+.type:last-child { border-bottom: 1px solid var(--line); }
+.type .meta { display: flex; flex-direction: column; gap: 4px; }
+.type .meta b { font-weight: 600; }
+.type .sample { min-width: 0; overflow-wrap: anywhere; }
+.s-display { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5.4vw, 3.6rem); letter-spacing: -0.05em; line-height: 1; }
+.s-display span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 500; padding-bottom: 0.08em; display: inline-block; }
+.s-word { font-family: var(--word); font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.01em; }
+.s-body { font-family: var(--body); font-size: 1.05rem; line-height: 1.6; max-width: 58ch; }
+.s-util { font-family: var(--util); font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }
+@media (max-width: 640px) { .type { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
+/* Usos incorrectos */
+.donts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.dont { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dont-art { aspect-ratio: 1; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); background: #ffffff; display: grid; place-items: center; overflow: hidden; position: relative; }
+.dont-art svg.m { width: 54%; height: 54%; }
+.dont-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--no) calc(50% - 1px), var(--no) calc(50% + 1px), transparent calc(50% + 1px)); opacity: 0.85; }
+.dont small { font-size: 14px; line-height: 1.4; }
+
+/* Aplicaciones */
+.apps { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; }
+.app { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.icon { width: 112px; height: 112px; border-radius: 26px; background: #0b0930; display: grid; place-items: center; }
+.icon svg { width: 64%; height: 64%; }
+.avatar { width: 112px; height: 112px; border-radius: 50%; background: #ffffff; border: 1px solid var(--line); display: grid; place-items: center; }
+.avatar svg { width: 58%; height: 58%; }
+.btn { font-family: var(--body); font-weight: 600; font-size: 15px; color: #ffffff; background: var(--grad); border-radius: 999px; padding: 14px 26px; display: inline-block; }
+.btn2 { font-family: var(--body); font-weight: 600; font-size: 15px; color: var(--fg); border: 1.5px solid var(--fg); border-radius: 999px; padding: 12.5px 26px; display: inline-block; }
+.voice { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.voice > div { border-top: 2px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.voice .si { border-color: var(--ok); } .voice .no { border-color: var(--no); }
+footer { border-top: 1px solid var(--line); padding-top: 20px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+.lk2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; letter-spacing: -0.01em; color: #625d84; gap: 0.5rem; }
+.lk2 i { font-style: normal; color: #d9d3f5; }
+.lockup.lk2 svg { height: 1.6em; width: 1.6em; }
+.lk2.on-night { color: rgba(255,255,255,.72); } .lk2.on-night i { color: rgba(255,255,255,.25); }
+.s-name { font-family: var(--display); font-weight: 400; font-size: 1.8rem; letter-spacing: -0.01em; color: var(--muted); }
+.s-name i { font-style: normal; color: var(--line); margin: 0 .3em; }
+.s-hero { display: flex; flex-direction: column; }
+.s-hero .a { font-family: var(--display); font-size: 1.6rem; letter-spacing: -0.04em; line-height: 1.1; }
+.s-hero .b { font-family: var(--display); font-weight: 500; font-size: 4.6rem; letter-spacing: -0.065em; line-height: .95; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .1em; filter: drop-shadow(8px 9px 4px rgba(20,16,48,.17)); align-self: flex-start; }
+.pill-p { display: inline-flex; align-items: center; gap: 12px; background: #0b0930; color: #fff; font-family: var(--display); font-weight: 600; font-size: 15px; padding: 6px 6px 6px 20px; border-radius: 999px; }
+.pill-p i { width: 32px; height: 32px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-style: normal; }
+.pill-s { background: #0b0930; color: #fff; font-family: var(--display); font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px; }
+.chip2 { font-family: var(--display); font-size: 14px; padding: 7px 14px; border-radius: 999px; border: 1px solid #e1dcf8; background: #fff; color: #141030; }
+.chip2.h { background: #0b0930; color: #fff; border-color: #0b0930; }
+.rb { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #0b0930; color: #fff; box-shadow: 0 6px 16px rgba(11,9,48,.12); }
+.rb.h { color: #ff2fb3; }
+.rb svg { width: 20px; height: 20px; }
+.tick { display: flex; gap: 40px; background: #0b0930; color: rgba(255,255,255,.8); font-family: var(--display); font-size: 13px; padding: 9px 18px; border-radius: 6px; overflow: hidden; white-space: nowrap; }
+.tick span::before { content: "✦"; color: #ff2fb3; margin-right: 10px; }
+.shadow-demo { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.shadow-demo svg { width: 120px; height: 120px; filter: drop-shadow(9px 9px 4px rgba(20,16,48,.17)) drop-shadow(2px 2px 1px rgba(20,16,48,.08)); }
+.steps-m { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.steps-m div { border-top: 2px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.steps-m b { font-weight: 600; } .steps-m .spec { color: var(--muted); }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="62" y1="34" x2="128" y2="168">
+      <stop offset="0" stop-color="#22d3ff"/><stop offset=".36" stop-color="#6a3cff"/><stop offset=".7" stop-color="#ff2fb3"/><stop offset="1" stop-color="#ffa23c"/>
+    </linearGradient>
+    <linearGradient id="dg-bad" gradientUnits="userSpaceOnUse" x1="48" y1="100" x2="160" y2="100">
+      <stop offset="0" stop-color="#ffa23c"/><stop offset=".5" stop-color="#22d3ff"/><stop offset="1" stop-color="#ff2fb3"/>
+    </linearGradient>
+    <symbol id="iso" viewBox="28 31 151 151">
+      <circle cx="58" cy="50" r="12" fill="url(#dg)"/>
+      <g fill="none" stroke="url(#dg)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M58 165V86"/><path d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/></g>
+    </symbol>
+    <symbol id="iso-mono" viewBox="28 31 151 151">
+      <circle cx="58" cy="50" r="12" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M58 165V86"/><path d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/></g>
+    </symbol>
+    <symbol id="iso-bad" viewBox="28 31 151 151">
+      <circle cx="58" cy="50" r="12" fill="url(#dg-bad)"/>
+      <g fill="none" stroke="url(#dg-bad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M58 165V86"/><path d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <div class="cover">
+    <div class="cover-top">
+      <span class="label">Manual de marca</span>
+      <span class="label">Versión 1.1 · Octubre 2026</span>
+    </div>
+    <div class="cover-main">
+      <svg role="img" aria-label="Isotipo de Dallas"><use href="#iso"/></svg>
+      <h1>Dallas<br><span>identidad visual.</span></h1>
+    </div>
+    <p class="muted">Cómo se usa el logo, los colores y la tipografía de Dallas para que la marca se vea igual en la web, en redes y en cada entrega a un cliente.</p>
+    <div class="bar"></div>
+  </div>
+
+  <section id="marca">
+    <header><span class="label">Sección 1</span><h2>La marca</h2></header>
+    <div class="content">
+      <div class="block">
+        <h3>Qué es Dallas</h3>
+        <p>Dallas es una agencia de software. Convierte la idea de un negocio en un producto que funciona: sitios, sistemas a medida y aplicaciones.</p>
+      </div>
+      <div class="block">
+        <h3>La idea detrás del isotipo</h3>
+        <p>El símbolo es una D dibujada con un solo trazo redondeado. El punto y el trazo vertical forman una persona; el arco que la rodea completa la letra. Dice que detrás de cada proyecto hay alguien, y que el software se arma alrededor de esa persona.</p>
+        <p>El degradé recorre el trazo en diagonal, del cian al naranja, como un atardecer. Es el único elemento decorativo de la marca: todo lo demás es blanco, tinta o noche.</p>
+      </div>
+      <div class="block">
+        <h3>Cómo habla</h3>
+        <div class="voice">
+          <div class="si"><span class="label yes">Sí</span><p>De vos, directo y concreto. «Convertí tu idea en software que tu negocio necesita.»</p></div>
+          <div class="si"><span class="label yes">Sí</span><p>Habla del negocio del cliente antes que de la tecnología. Dice qué se entrega y cuándo.</p></div>
+          <div class="no"><span class="label nope">No</span><p>Jerga técnica sin explicar, promesas vagas («soluciones integrales») ni mayúsculas para enfatizar.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="logo">
+    <header><span class="label">Sección 2</span><h2>Logo</h2></header>
+    <div class="content">
+      <div class="block">
+        <h3>Versiones del isotipo</h3>
+        <p>Hay tres versiones oficiales. Las tres usan el mismo dibujo y el mismo degradé; cambia solo el fondo.</p>
+        <div class="plates">
+          <div class="plate">
+            <div class="plate-art on-check"><svg role="img" aria-label="Isotipo sin fondo"><use href="#iso"/></svg></div>
+            <b>Sin fondo</b>
+            <span>Para la web, el favicon y cualquier pieza con fondo propio claro u oscuro liso.</span>
+            <span class="spec">logo-dallas.svg · logo-dallas.png</span>
+          </div>
+          <div class="plate">
+            <div class="plate-art on-night"><svg role="img" aria-label="Isotipo sobre fondo noche"><use href="#iso"/></svg></div>
+            <b>Fondo noche</b>
+            <span>La versión principal. Ícono de app, avatar de redes y portadas.</span>
+            <span class="spec">logo-dallas-noche.svg · logo-dallas-noche.png</span>
+          </div>
+          <div class="plate">
+            <div class="plate-art on-white"><svg role="img" aria-label="Isotipo sobre fondo blanco"><use href="#iso"/></svg></div>
+            <b>Fondo blanco</b>
+            <span>Documentos, presupuestos, facturas e impresión.</span>
+            <span class="spec">logo-dallas-blanco.svg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Construcción y área de resguardo</h3>
+        <div class="figure">
+          <svg viewBox="-2 -15 215 240" role="img" aria-label="Diagrama de construcción del isotipo con su área de resguardo">
+            <g stroke="var(--line)" stroke-width="0.6" fill="none">
+              <path d="M8 -5V215M28 -5V215M48 -5V215M68 -5V215M88 -5V215M108 -5V215M128 -5V215M148 -5V215M168 -5V215M188 -5V215"/>
+              <path d="M8 -5H200.5M8 15H200.5M8 35H200.5M8 55H200.5M8 75H200.5M8 95H200.5M8 115H200.5M8 135H200.5M8 155H200.5M8 175H200.5M8 195H200.5M8 215H200.5"/>
+            </g>
+            <rect x="8" y="-5" width="192.5" height="220" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"/>
+            <rect x="48" y="35" width="112.5" height="140" fill="none" stroke="var(--muted)" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <circle cx="58" cy="50" r="12" fill="url(#dg)"/>
+            <g fill="none" stroke="url(#dg)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M58 165V86"/><path d="M92 45H98A52.5 52.5 0 0 1 98 150H92"/></g>
+            <g stroke="var(--fg)" stroke-width="1" fill="none">
+              <path d="M48 186H68M48 182V190M68 182V190"/>
+              <path d="M8 205H48M8 201V209M48 201V209"/>
+            </g>
+            <g fill="var(--fg)" font-family="Space Grotesk, monospace" font-size="9" text-anchor="middle">
+              <text x="58" y="198">X</text>
+              <text x="28" y="201">2X</text>
+            </g>
+          </svg>
+          <ul>
+            <li><b>X</b> es el grosor del trazo. Todo el símbolo se dibuja con ese único grosor y con extremos redondos.</li>
+            <li>La cabeza es un círculo de 1,2 X de diámetro, centrado sobre el trazo vertical.</li>
+            <li>El arco de la D es media circunferencia; su altura total es 7 X.</li>
+            <li><b>Área de resguardo:</b> 2 X libres en los cuatro lados. Ningún texto, borde ni otro logo entra en ese margen. Los archivos con fondo ya la traen incluida.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Isotipo con nombre</h3>
+        <p>El nombre se escribe «Dallas / Software»: las dos palabras en Inter Tight normal, en gris (#625D84), separadas por una barra en lavanda (#D9D3F5). Es la firma del navbar. El isotipo mide 1,6 veces la altura de la letra. En pantallas chicas se usa solo «Dallas».</p>
+        <div class="lockups">
+          <div class="lockup lk2 on-white"><svg aria-hidden="true"><use href="#iso"/></svg><span>Dallas <i>/</i> Software</span></div>
+          <div class="lockup lk2 on-night"><svg aria-hidden="true"><use href="#iso"/></svg><span>Dallas <i>/</i> Software</span></div>
+          <div class="lockup lk2 on-white"><svg aria-hidden="true"><use href="#iso"/></svg><span>Dallas</span></div>
+          <div class="lockup lk2 on-white stack"><svg aria-hidden="true"><use href="#iso"/></svg><span>Dallas</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>A una tinta</h3>
+        <p>Cuando no se puede reproducir el degradé (sellos, grabado, bordado, fax, una sola tinta de imprenta) el símbolo va entero en tinta sobre claro o en blanco sobre oscuro. Todavía no hay archivo exportado de esta versión.</p>
+        <div class="plates">
+          <div class="plate"><div class="plate-art on-white"><svg role="img" aria-label="Isotipo en tinta"><use href="#iso-mono"/></svg></div><span class="spec">Tinta #141030 sobre blanco</span></div>
+          <div class="plate"><div class="plate-art on-night"><svg role="img" aria-label="Isotipo en blanco"><use href="#iso-mono"/></svg></div><span class="spec">Blanco sobre noche #0B0930</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Tamaño mínimo</h3>
+        <p>Por debajo de estos tamaños el punto de la cabeza se pega al arco y el símbolo deja de leerse.</p>
+        <div class="sizes">
+          <div><svg width="16" height="16" aria-hidden="true"><use href="#iso"/></svg><span class="spec">16 px · mínimo</span></div>
+          <div><svg width="24" height="24" aria-hidden="true"><use href="#iso"/></svg><span class="spec">24 px</span></div>
+          <div><svg width="34" height="34" aria-hidden="true"><use href="#iso"/></svg><span class="spec">34 px · navbar</span></div>
+          <div><svg width="64" height="64" aria-hidden="true"><use href="#iso"/></svg><span class="spec">64 px</span></div>
+        </div>
+        <p class="muted">En impresión, 8 mm de alto para el isotipo solo y 6 mm de alto de letra cuando va con el nombre.</p>
+      </div>
+
+      <div class="block">
+        <h3>Usos incorrectos</h3>
+        <div class="donts">
+          <div class="dont"><div class="dont-art"><svg class="m" style="transform:scaleX(1.55)" aria-hidden="true"><use href="#iso"/></svg></div><small>No estirar ni comprimir.</small></div>
+          <div class="dont"><div class="dont-art"><svg class="m" style="transform:rotate(-24deg)" aria-hidden="true"><use href="#iso"/></svg></div><small>No rotar ni inclinar.</small></div>
+          <div class="dont"><div class="dont-art"><svg class="m" style="color:#2fa84f" aria-hidden="true"><use href="#iso-mono"/></svg></div><small>No usar colores fuera de la paleta.</small></div>
+          <div class="dont"><div class="dont-art"><svg class="m" aria-hidden="true"><use href="#iso-bad"/></svg></div><small>No cambiar el orden ni la dirección del degradé.</small></div>
+          <div class="dont"><div class="dont-art" style="background:linear-gradient(135deg,#ff2fb3,#ffa23c)"><svg class="m" aria-hidden="true"><use href="#iso"/></svg></div><small>No ponerlo sobre el degradé, fotos o fondos con poco contraste.</small></div>
+          <div class="dont"><div class="dont-art"><svg class="m" style="filter:drop-shadow(5px 7px 0 #141030)" aria-hidden="true"><use href="#iso"/></svg></div><small>No usar sombras duras ni de otro color; solo la sombra suave oficial.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="color">
+    <header><span class="label">Sección 3</span><h2>Color</h2></header>
+    <div class="content">
+      <div class="block">
+        <h3>Paleta Atardecer</h3>
+        <p>Cuatro colores, siempre en este orden. El violeta es el color de acento cuando hace falta uno solo. Tocá un código para copiarlo.</p>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:#22d3ff"></div><b>Cian</b><dl class="spec"><dt>RGB</dt><dd>34 · 211 · 255</dd><dt>Parada</dt><dd>0 %</dd></dl><button class="copy" id="c1" data-copy="#22D3FF">#22D3FF</button></div>
+          <div class="swatch"><div class="chip" style="background:#6a3cff"></div><b>Violeta</b><dl class="spec"><dt>RGB</dt><dd>106 · 60 · 255</dd><dt>Parada</dt><dd>36 %</dd></dl><button class="copy" id="c2" data-copy="#6A3CFF">#6A3CFF</button></div>
+          <div class="swatch"><div class="chip" style="background:#ff2fb3"></div><b>Magenta</b><dl class="spec"><dt>RGB</dt><dd>255 · 47 · 179</dd><dt>Parada</dt><dd>70 %</dd></dl><button class="copy" id="c3" data-copy="#FF2FB3">#FF2FB3</button></div>
+          <div class="swatch"><div class="chip" style="background:#ffa23c"></div><b>Naranja</b><dl class="spec"><dt>RGB</dt><dd>255 · 162 · 60</dd><dt>Parada</dt><dd>100 %</dd></dl><button class="copy" id="c4" data-copy="#FFA23C">#FFA23C</button></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Degradé de marca</h3>
+        <div class="gradbox"></div>
+        <div class="stops spec"><span>Cian 0 %</span><span>Violeta 36 %</span><span>Magenta 70 %</span><span>Naranja 100 %</span></div>
+        <p>Siempre en diagonal, de arriba a la izquierda hacia abajo a la derecha (135°). Se usa en el logo, en una palabra o frase destacada de un titular y en el botón principal. No se usa como fondo de secciones enteras ni en párrafos.</p>
+        <button class="copy" id="c5" data-copy="linear-gradient(135deg, #22D3FF 0%, #6A3CFF 36%, #FF2FB3 70%, #FFA23C 100%)">Copiar CSS del degradé</button>
+      </div>
+
+      <div class="block">
+        <h3>Neutros</h3>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:#0b0930"></div><b>Noche</b><dl class="spec"><dt>RGB</dt><dd>11 · 9 · 48</dd><dt>Uso</dt><dd>Fondo oscuro</dd></dl><button class="copy" id="c6" data-copy="#0B0930">#0B0930</button></div>
+          <div class="swatch"><div class="chip" style="background:#141030"></div><b>Tinta</b><dl class="spec"><dt>RGB</dt><dd>20 · 16 · 48</dd><dt>Uso</dt><dd>Texto sobre claro</dd></dl><button class="copy" id="c7" data-copy="#141030">#141030</button></div>
+          <div class="swatch"><div class="chip" style="background:#f4f2ff"></div><b>Lavanda</b><dl class="spec"><dt>RGB</dt><dd>244 · 242 · 255</dd><dt>Uso</dt><dd>Superficies claras</dd></dl><button class="copy" id="c8" data-copy="#F4F2FF">#F4F2FF</button></div>
+          <div class="swatch"><div class="chip" style="background:#ffffff"></div><b>Blanco</b><dl class="spec"><dt>RGB</dt><dd>255 · 255 · 255</dd><dt>Uso</dt><dd>Fondo claro</dd></dl><button class="copy" id="c9" data-copy="#FFFFFF">#FFFFFF</button></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3>Contraste para texto</h3>
+        <p>Relación de contraste WCAG de cada color usado como texto. Hace falta 4,5 para texto normal y 3 para titulares grandes.</p>
+        <div class="tscroll">
+          <table>
+            <thead><tr><th>Color</th><th>Sobre blanco</th><th>Sobre noche</th><th>Usarlo para</th></tr></thead>
+            <tbody>
+              <tr><td><span class="dot" style="background:#141030"></span>Tinta</td><td class="num yes">18,3</td><td class="num nope">1,0</td><td>Todo el texto sobre fondos claros</td></tr>
+              <tr><td><span class="dot" style="background:#6a3cff"></span>Violeta</td><td class="num yes">5,7</td><td class="num">3,4</td><td>Enlaces y acentos sobre blanco; solo titulares sobre noche</td></tr>
+              <tr><td><span class="dot" style="background:#ff2fb3"></span>Magenta</td><td class="num">3,3</td><td class="num yes">5,8</td><td>Titulares sobre blanco; texto sobre noche</td></tr>
+              <tr><td><span class="dot" style="background:#ffa23c"></span>Naranja</td><td class="num nope">2,0</td><td class="num yes">9,6</td><td>Solo sobre noche</td></tr>
+              <tr><td><span class="dot" style="background:#22d3ff"></span>Cian</td><td class="num nope">1,8</td><td class="num yes">10,8</td><td>Solo sobre noche</td></tr>
+              <tr><td><span class="dot" style="background:#ffffff"></span>Blanco</td><td class="num nope">1,0</td><td class="num yes">19,2</td><td>Todo el texto sobre noche y sobre el degradé en botones</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tipografia">
+    <header><span class="label">Sección 4</span><h2>Tipografía</h2></header>
+    <div class="content">
+      <div class="block">
+        <p>Inter Tight es la tipografía de la marca: se usa en todo el navbar y el hero, y para el nombre. Inter y Space Grotesk quedan para textos largos y datos. Todas son gratuitas en Google Fonts.</p>
+        <div class="types">
+          <div class="type">
+            <div class="meta"><b>Inter Tight</b><span class="spec muted">Titular del hero</span><span class="spec muted">línea 400 · palabra 500</span><span class="spec muted">palabra 3,3× la línea</span><span class="spec muted">interletra −0,065 em</span></div>
+            <div class="sample s-hero"><span class="a">Convertí tu idea en</span><span class="b">software.</span></div>
+          </div>
+          <div class="type">
+            <div class="meta"><b>Inter Tight</b><span class="spec muted">Nombre de la marca</span><span class="spec muted">400 · gris #625D84</span></div>
+            <div class="sample s-name">Dallas<i>/</i>Software</div>
+          </div>
+          <div class="type">
+            <div class="meta"><b>Inter</b><span class="spec muted">Texto y botones</span><span class="spec muted">400 · 600 en botones</span><span class="spec muted">interlínea 1,6</span></div>
+            <div class="sample s-body">Diseñamos y desarrollamos el software que tu negocio usa todos los días. Arrancamos con una reunión, te pasamos un plan con fechas y vas viendo avances cada semana.</div>
+          </div>
+          <div class="type">
+            <div class="meta"><b>Space Grotesk</b><span class="spec muted">Etiquetas y datos</span><span class="spec muted">400–500, mayúsculas</span><span class="spec muted">interletra +0,12 em</span></div>
+            <div class="sample s-util">Desarrollo a medida · 01 / 04 · Octubre 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="block">
+        <h3>Reglas</h3>
+        <p>Los titulares van en minúscula tipo oración, nunca todo en mayúsculas. El navbar y los botones también van en minúscula. El degradé se aplica a una sola palabra o frase por titular, la que cierra la idea, con la sombra suave oficial. Si una fuente no carga, el reemplazo es la sans-serif del sistema.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="aplicaciones">
+    <header><span class="label">Sección 5</span><h2>Aplicaciones</h2></header>
+    <div class="content">
+      <div class="block">
+        <h3>Íconos y avatares</h3>
+        <div class="apps">
+          <div class="app"><div class="icon"><svg aria-hidden="true"><use href="#iso"/></svg></div><span class="spec muted">Ícono de app · fondo noche</span></div>
+          <div class="app"><div class="avatar"><svg aria-hidden="true"><use href="#iso"/></svg></div><span class="spec muted">Avatar de redes · fondo blanco</span></div>
+          <div class="app"><svg width="32" height="32" aria-hidden="true"><use href="#iso"/></svg><span class="spec muted">Favicon · sin fondo</span></div>
+        </div>
+        <p>En íconos y avatares el símbolo ocupa entre el 58 % y el 64 % del ancho. El recorte redondo o redondeado lo pone la plataforma; el archivo se entrega cuadrado.</p>
+      </div>
+      <div class="block">
+        <h3>Botones</h3>
+        <div class="apps">
+          <div class="app"><span class="pill-p">Comenzar proyecto <i>→</i></span><span class="spec muted">Principal · noche, flecha en círculo degradé</span></div>
+          <div class="app"><span class="pill-s">Enviar →</span><span class="spec muted">Acción · noche, texto blanco</span></div>
+        </div>
+        <p>Los botones son cápsulas color noche con texto blanco en Inter Tight 600. El degradé aparece solo como detalle: el círculo de la flecha.</p>
+      </div>
+      <div class="block">
+        <h3>Chips</h3>
+        <div class="apps">
+          <div class="app"><span class="chip2">Página web</span><span class="spec muted">Normal · blanco, borde lavanda</span></div>
+          <div class="app"><span class="chip2 h">Página web</span><span class="spec muted">Hover · igual al botón Enviar</span></div>
+        </div>
+      </div>
+      <div class="block">
+        <h3>Botones laterales</h3>
+        <div class="apps">
+          <div class="app"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span class="spec muted">Normal · noche, ícono blanco</span></div>
+          <div class="app"><span class="rb h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span class="spec muted">Hover · ícono rosa</span></div>
+        </div>
+        <p>Instagram, LinkedIn y «Agendar reunión», fijos a la derecha. En hover el ícono pasa a rosa y el botón se corre 4 px a la izquierda.</p>
+      </div>
+      <div class="block">
+        <h3>Cinta de servicios</h3>
+        <div class="tick"><span>Sitios web</span><span>Sistemas a medida</span><span>Apps mobile</span></div>
+        <p>Franja noche de 30 px arriba de todo, con los servicios separados por una estrella rosa. Se mueve en loop y se esconde al scrollear.</p>
+      </div>
+      <div class="block">
+        <h3>Sombra oficial</h3>
+        <div class="shadow-demo"><svg aria-hidden="true"><use href="#iso"/></svg><span class="spec muted">drop-shadow(33px 34px 12px rgba(20,16,48,.17))<br>drop-shadow(6px 7px 3px rgba(20,16,48,.08))</span></div>
+        <p>Una sola sombra suave hacia abajo a la derecha, como una pieza apoyada contra una pared. Se usa en la D grande y en la palabra destacada del titular, escalada al tamaño de cada una.</p>
+      </div>
+      <div class="block">
+        <h3>Intro animada</h3>
+        <div class="steps-m">
+          <div><b>1 · Se dibuja</b><span class="spec">~1,9 s</span>Sobre noche, la D se traza en color: palo, arco y punto.</div>
+          <div><b>2 · Vuela</b><span class="spec">1 s</span>Viaja y crece hasta la D grande del hero.</div>
+          <div><b>3 · Telón</b><span class="spec">1 s</span>Al mismo tiempo el fondo noche baja.</div>
+          <div><b>4 · Hero</b><span class="spec">escalonado</span>Entran el navbar, la cinta y el contenido.</div>
+        </div>
+        <p>Movimiento lento al arrancar y al frenar, sin rebotes bruscos. Corre una sola vez al cargar el sitio.</p>
+      </div>
+      <div class="block">
+        <h3>Archivos</h3>
+        <div class="tscroll">
+          <table>
+            <thead><tr><th>Archivo</th><th>Fondo</th><th>Formato</th><th>Cuándo</th></tr></thead>
+            <tbody>
+              <tr><td class="num">logo-dallas.svg</td><td>Transparente</td><td>Vectorial</td><td>Web, favicon, cualquier tamaño</td></tr>
+              <tr><td class="num">logo-dallas.png</td><td>Transparente</td><td>1024 × 1024</td><td>Donde no se acepta SVG</td></tr>
+              <tr><td class="num">logo-dallas-noche.svg</td><td>Noche</td><td>Vectorial</td><td>Ícono de app, portadas</td></tr>
+              <tr><td class="num">logo-dallas-noche.png</td><td>Noche</td><td>1024 × 1024</td><td>Avatar de redes, tiendas de apps</td></tr>
+              <tr><td class="num">logo-dallas-blanco.svg</td><td>Blanco</td><td>Vectorial</td><td>Documentos e impresión</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">Todos están en la carpeta <span class="spec">images/</span> del proyecto. Preferí siempre el SVG; el PNG es para cuando la plataforma no lo acepta.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="spec">Dallas · Manual de marca v1.1</span>
+    <span class="spec">Octubre 2026</span>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  var original = b.textContent;
+  b.addEventListener('click', function () {
+    var done = function () { b.textContent = 'Copiado'; setTimeout(function () { b.textContent = original; }, 1400); };
+    try {
+      navigator.clipboard.writeText(b.dataset.copy).then(done).catch(function () { b.textContent = b.dataset.copy; });
+    } catch (e) { b.textContent = b.dataset.copy; }
+  });
+});
+</script>
+
+</body>
+</html>

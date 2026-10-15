@@ -144,12 +144,4 @@
     ensureRunning();
   });
 
-  // Oscurecer suavemente solo el hero al scrollear
-  window.addEventListener('scroll', function () {
-    const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
-
-    const heroHeight = hero.offsetHeight || 800;
-    const heroOpacity = Math.max(0, 1 - (scrollY / (heroHeight * 0.75)));
-    hero.style.opacity = heroOpacity.toFixed(3);
-  }, { passive: true });
 })();
