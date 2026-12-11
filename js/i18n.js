@@ -7,7 +7,7 @@
   const translations = {
     es: {
       'nav.inicio': 'Inicio',
-      'nav.sobre': 'Nosotros',
+      'nav.sobre': 'Sobre nosotros',
       'nav.servicios': 'Servicios',
       'nav.portfolio': 'Portafolio',
       'nav.cta': 'Agendar una reunión',
@@ -154,7 +154,7 @@
     },
     en: {
       'nav.inicio': 'Home',
-      'nav.sobre': 'About',
+      'nav.sobre': 'About us',
       'nav.servicios': 'Services',
       'nav.portfolio': 'Portfolio',
       'nav.cta': 'Book a meeting',

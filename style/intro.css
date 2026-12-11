@@ -81,15 +81,6 @@ body.intro-active {
 
 /* Mientras la intro no esté completada, ocultar todo excepto el wordmark DALLAS y el fondo */
 html:not(.intro-done) .hero-badge,
-html:not(.intro-done) .hero-title,
-html:not(.intro-done) .hero-subtitle,
-html:not(.intro-done) .hero-buttons,
-html:not(.intro-done) .hero-trust,
-html:not(.intro-done) .scroll-indicator,
-html:not(.intro-done) .hero-wordmark .hw-glow,
-html:not(.intro-done) .light-dust,
-html:not(.intro-done) .hero-fx-lights,
-html:not(.intro-done) .navbar,
 html:not(.intro-done) .whatsapp-float {
   opacity: 0 !important;
   visibility: hidden !important;
@@ -97,26 +88,11 @@ html:not(.intro-done) .whatsapp-float {
 }
 
 /* Los elementos de contenido inician desplazados verticalmente */
-html:not(.intro-done) .hero-badge,
-html:not(.intro-done) .hero-title,
-html:not(.intro-done) .hero-subtitle,
-html:not(.intro-done) .hero-buttons,
-html:not(.intro-done) .hero-trust,
-html:not(.intro-done) .scroll-indicator,
-html:not(.intro-done) .hero-wordmark .hw-glow,
-html:not(.intro-done) .light-dust {
+html:not(.intro-done) .hero-badge {
   transform: translateY(30px) !important;
 }
 
 /* Restaurar visibility al terminar (para navegadores antiguos) */
-html.intro-done .hero > *:not(.hero-background):not(.hero-wordmark),
-html.intro-done .hero-wordmark .hw-glow,
-html.intro-done .hero-copy,
-html.intro-done .hero-trust,
-html.intro-done .scroll-indicator,
-html.intro-done .hero-fx-lights,
-html.intro-done .light-dust,
-html.intro-done .navbar,
 html.intro-done .whatsapp-float {
   visibility: visible;
 }
@@ -152,45 +128,8 @@ html.intro-done .whatsapp-float {
   }
 }
 
-/* Entradas escalonadas al terminar la intro usando Keyframes */
-html.intro-done .navbar {
-  animation: heroFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s backwards;
-}
-
 html.intro-done .hero-badge {
   animation: heroFadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s backwards;
-}
-
-html.intro-done .hero-title {
-  animation: heroFadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.0s backwards;
-}
-
-html.intro-done .hero-subtitle {
-  animation: heroFadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.1s backwards;
-}
-
-html.intro-done .hero-buttons {
-  animation: heroFadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards;
-}
-
-html.intro-done .hero-trust {
-  animation: heroFadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.3s backwards;
-}
-
-html.intro-done .scroll-indicator {
-  animation: heroFadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s backwards, bounce 2.6s 2.2s infinite;
-}
-
-html.intro-done .hero-wordmark .hw-glow {
-  animation: heroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s backwards;
-}
-
-html.intro-done .light-dust {
-  animation: heroFadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards;
-}
-
-html.intro-done .hero-fx-lights {
-  animation: heroFadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) 1.1s backwards;
 }
 
 html.intro-done .whatsapp-float {
@@ -215,13 +154,6 @@ html.intro-done .whatsapp-tooltip {
     visibility: visible;
     transform: translateY(0);
   }
-}
-
-html.intro-done .hero-copy {
-  opacity: 1;
-  transform: translateY(0);
-  /* Contenedor transparente; las animaciones las manejan sus hijos */
-  transition: opacity 0.01s linear 0s, transform 0.01s linear 0s;
 }
 
 /* ============================================================
@@ -331,15 +263,9 @@ html.intro-done .hero-copy {
   opacity: 0 !important;
   transition: opacity 0.3s ease !important;
 }
-/* el navbar aparece justo cuando la D aterriza */
-html.intro-done .navbar { animation: heroFadeIn 0.5s ease 0.75s backwards !important; }
 /* sin gris intermedio: el fondo noche se retira como telón mientras la D vuela */
 #cinematic-intro::before { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) !important; opacity: 1 !important; }
 #cinematic-intro.flying::before { transform: translateY(-101%); opacity: 1 !important; }
-/* La D de la intro aterriza en la D grande del hero (en celular, que no tiene D grande, va al navbar) */
-html.intro-done .navbar { animation: heroFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards !important; }
-html.intro-done .hero-mark { animation: heroFadeIn 0.3s ease 0.75s backwards !important; }
-html.intro-done .hero-mark .hero-mark-main { animation-delay: 1.2s; }
 /* Intro con fondo blanco: la D se dibuja sobre blanco y vuela; el fondo se funde con el hero (también blanco) */
 #cinematic-intro::before { background: #ffffff !important; transform: none !important; transition: opacity 0.6s ease 0.3s !important; }
 #cinematic-intro.flying::before { transform: none !important; opacity: 0 !important; }
@@ -358,7 +284,6 @@ html.intro-done .hero-mark .hero-mark-main { animation-delay: 1.2s; }
 #cinematic-intro .im-dot { fill: url(#introGrad) !important; }
 #cinematic-intro .im-paint { display: none !important; }
 #cinematic-intro .intro-mark { transform-origin: 50% 50% !important; }
-html.intro-done .hero-mark { animation: heroFadeIn 0.25s ease 0.9s backwards !important; }
 
 /* Nitidez: se dibuja grande y se muestra achicada; al volar crece hasta su tamaño real */
 #cinematic-intro .intro-mark { transform: scale(var(--s0, 1)) !important; will-change: auto !important; }
@@ -373,12 +298,7 @@ html.intro-done .hero-mark { animation: heroFadeIn 0.25s ease 0.9s backwards !im
   filter: drop-shadow(33px 34px 12px rgba(20, 16, 48, 0.25)) drop-shadow(6px 7px 3px rgba(20, 16, 48, 0.12));
   transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), filter 0.9s ease !important;
 }
-html.intro-done .hero-mark .hero-mark-main { animation-delay: 3.2s !important; }
-html.intro-done .hero-mark { animation: heroFadeIn 0.01s linear 0.9s backwards !important; }
 #cinematic-intro.exiting .intro-mark { opacity: 0 !important; transition: none !important; }
-/* La D del hero aparece exactamente cuando aterriza la de la intro (mismo frame, sin superposición) */
-html.intro-done .hero-mark { animation: none !important; opacity: 0 !important; visibility: visible !important; }
-html.intro-landed .hero-mark { opacity: 1 !important; }
 /* misma sombra exacta que la D del hero (opacidades 0.17 / 0.08) */
 #cinematic-intro.flying .intro-mark {
   filter: drop-shadow(33px 34px 12px rgba(20, 16, 48, 0.17)) drop-shadow(6px 7px 3px rgba(20, 16, 48, 0.08));
@@ -393,8 +313,6 @@ html.intro-landed .hero-mark { opacity: 1 !important; }
   transition: clip-path 0.9s cubic-bezier(0.65, 0, 0.35, 1) !important;
 }
 #cinematic-intro.flying::before { clip-path: inset(0 0 calc(100% - 30px) 0); opacity: 1 !important; transform: none !important; }
-/* la cinta real aparece sin fundido, justo debajo de la franja que queda */
-html.intro-done .hero-ticker { animation: none !important; opacity: 1 !important; }
 @media (max-width: 960px) { #cinematic-intro.flying::before { clip-path: inset(0 0 calc(100% - 30px) 0); } }
 /* la franja noche se queda tapando la cinta hasta que la intro se retira; nada salta */
 #cinematic-intro.exiting { background: transparent !important; opacity: 1 !important; }
@@ -406,7 +324,6 @@ html.intro-done .hero-ticker { animation: none !important; opacity: 1 !important
 #cinematic-intro.revealed .im-dot { animation: imPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) 0.58s forwards !important; }
 #cinematic-intro.flying .intro-mark { transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1), filter 0.65s ease !important; }
 #cinematic-intro::before { transition: clip-path 0.65s cubic-bezier(0.65, 0, 0.35, 1) !important; }
-html.intro-done .navbar { animation: heroFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards !important; }
 
 /* ===== Opción 02: el telón noche BAJA · todo 30% más rápido ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.16s cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards !important; }
@@ -420,8 +337,6 @@ html.intro-done .navbar { animation: heroFadeIn 0.6s cubic-bezier(0.22, 1, 0.36,
 #cinematic-intro.flying::before,
 #cinematic-intro.exiting::before { clip-path: none !important; transform: translateY(101%) !important; }
 #cinematic-intro.flying .intro-mark { transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1), filter 0.45s ease !important; }
-html.intro-done .navbar { animation: heroFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards !important; }
-html.intro-done .hero-ticker { animation: heroFadeIn 0.45s ease 0.2s backwards !important; }
 
 /* ===== Más suave: tiempos intermedios y sin animar la sombra (eso causaba los saltos) ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.26s cubic-bezier(0.45, 0, 0.2, 1) 0.08s forwards !important; }
@@ -440,8 +355,6 @@ html.intro-done .hero-ticker { animation: heroFadeIn 0.45s ease 0.2s backwards !
   will-change: transform;
   transition: transform 0.7s cubic-bezier(0.45, 0, 0.15, 1) !important;
 }
-html.intro-done .navbar { animation: heroFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s backwards !important; }
-html.intro-done .hero-ticker { animation: heroFadeIn 0.6s ease 0.25s backwards !important; }
 
 /* ===== Tiempos idénticos al artefacto (opción 02) ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.38s cubic-bezier(0.65, 0, 0.35, 1) 0.14s forwards !important; }
@@ -449,8 +362,6 @@ html.intro-done .hero-ticker { animation: heroFadeIn 0.6s ease 0.25s backwards !
 #cinematic-intro.revealed .im-dot { animation: imPop 0.29s cubic-bezier(0.34, 1.56, 0.64, 1) 0.96s forwards !important; }
 #cinematic-intro.flying .intro-mark { transition: transform 0.86s cubic-bezier(0.65, 0, 0.35, 1) !important; }
 #cinematic-intro::before { transition: transform 0.86s cubic-bezier(0.7, 0, 0.25, 1) !important; }
-html.intro-done .navbar { animation: heroFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards !important; }
-html.intro-done .hero-ticker { animation: heroFadeIn 0.7s ease 0.2s backwards !important; }
 
 /* ===== Más lenta y suave ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.5s cubic-bezier(0.37, 0, 0.63, 1) 0.18s forwards !important; }
@@ -458,8 +369,6 @@ html.intro-done .hero-ticker { animation: heroFadeIn 0.7s ease 0.2s backwards !i
 #cinematic-intro.revealed .im-dot { animation: imPop 0.42s cubic-bezier(0.34, 1.25, 0.64, 1) 1.3s forwards !important; }
 #cinematic-intro.flying .intro-mark { transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1) !important; }
 #cinematic-intro::before { transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1) !important; }
-html.intro-done .navbar { animation: heroFadeIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards !important; }
-html.intro-done .hero-ticker { animation: heroFadeIn 0.9s ease 0.3s backwards !important; }
 
 /* ===== Apenas más lenta, con peso: curvas de arranque lento y asentamiento largo ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.58s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards !important; }
@@ -467,8 +376,6 @@ html.intro-done .hero-ticker { animation: heroFadeIn 0.9s ease 0.3s backwards !i
 #cinematic-intro.revealed .im-dot { animation: imPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s forwards !important; }
 #cinematic-intro.flying .intro-mark { transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1) !important; }
 #cinematic-intro::before { transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1) !important; }
-html.intro-done .navbar { animation: heroFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards !important; }
-html.intro-done .hero-ticker { animation: heroFadeIn 1s ease 0.4s backwards !important; }
 
 /* ===== 15% más rápida, mismas curvas suaves ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.49s cubic-bezier(0.65, 0, 0.35, 1) 0.17s forwards !important; }
@@ -476,8 +383,6 @@ html.intro-done .hero-ticker { animation: heroFadeIn 1s ease 0.4s backwards !imp
 #cinematic-intro.revealed .im-dot { animation: imPop 0.43s cubic-bezier(0.22, 1, 0.36, 1) 1.28s forwards !important; }
 #cinematic-intro.flying .intro-mark { transition: transform 1.19s cubic-bezier(0.76, 0, 0.24, 1) !important; }
 #cinematic-intro::before { transition: transform 1.19s cubic-bezier(0.76, 0, 0.24, 1) !important; }
-html.intro-done .navbar { animation: heroFadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.34s backwards !important; }
-html.intro-done .hero-ticker { animation: heroFadeIn 0.85s ease 0.34s backwards !important; }
 
 /* ===== Dibujo apenas más lento · vuelo y telón más rápidos ===== */
 #cinematic-intro.revealed .im-stem { animation: imDraw 0.54s cubic-bezier(0.65, 0, 0.35, 1) 0.19s forwards !important; }

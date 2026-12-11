@@ -48,9 +48,9 @@ document.addEventListener('DOMContentLoaded', function () {
     // largo y el scroll queda pesado y con lag. En touch se deja el scroll NATIVO del
     // navegador (sin syncTouch), que es lo más fluido en mobile.
     lenis = new window.Lenis({
-      lerp: 0.09,
+      lerp: 0.07,          // igual que lauma.studio
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1,
       syncTouch: false,
     });
     window.__lenis = lenis; // expuesto para la intro cinematográfica
@@ -79,6 +79,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // ── Teclado: flechas, PageUp/Down, Espacio, Home/End con scroll SUAVE ──
     // Lenis solo suaviza la rueda/trackpad; el teclado lo maneja el navegador (salto seco).
     // Interceptamos las teclas de scroll y las pasamos por Lenis.
+    // Destino acumulado de las teclas: Lenis reescribe su targetScroll en cada cuadro,
+    // así que lo guardamos acá para que los toques rápidos se sumen en vez de pisarse.
+    let keyTarget = null;
+    // Si se usa la rueda, el pad o el dedo, se olvida el destino del teclado
+    const forgetKeyTarget = function () { keyTarget = null; };
+    window.addEventListener('wheel', forgetKeyTarget, { passive: true });
+    window.addEventListener('touchstart', forgetKeyTarget, { passive: true });
     window.addEventListener('keydown', function (e) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       // Scroll bloqueado (intro cinematográfica) → no mover nada
@@ -94,9 +101,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       const viewport = window.innerHeight;
       const maxY = lenis.limit;
-      // Partimos del DESTINO actual de Lenis (no de la posición en pantalla): así, al mantener
-      // la tecla apretada, las repeticiones se acumulan en vez de reiniciar la animación.
-      const current = lenis.targetScroll;
+      // Si todavía se está moviendo por una tecla anterior, partimos de ese destino; si no, de la posición actual.
+      const current = (keyTarget !== null && Math.abs(keyTarget - lenis.animatedScroll) > 1) ? keyTarget : lenis.animatedScroll;
       const lineStep = 110;     // flechas ↑/↓
       const pageStep = viewport * 0.9; // PageUp/Down y Espacio
       let destY = null;
@@ -114,7 +120,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
       e.preventDefault();
       destY = Math.max(0, Math.min(maxY, destY));
-      lenis.scrollTo(destY, { lerp: 0.12 });
+      keyTarget = destY;
+      lenis.scrollTo(destY, { lerp: 0.12, onComplete: function () { keyTarget = null; } });
     }, { passive: false });
 
     // ── Barra de scroll (arrastre) ──

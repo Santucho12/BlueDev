@@ -153,7 +153,6 @@ section::after {
 }
 
 /* Remove divider from hero and last section */
-.hero::after,
 .cta-final-section::after,
 .portfolio::after {
   display: none;
@@ -442,9 +441,6 @@ section::after {
 
 /* Responsive */
 @media (max-width: 768px) {
-  .navbar {
-    padding-top: env(safe-area-inset-top);
-  }
 
   a,
   button {
@@ -531,4 +527,10 @@ section::after {
 
 .h-section::-webkit-scrollbar {
   display: none;
+}
+/* Rendimiento del scroll: sin desenfoque de vidrio en tarjetas de secciones.
+   Detrás tienen fondos lisos, así que el desenfoque no se veía y trababa el scroll. */
+.about-stat-card, .hero-badge, .pf-nda, .map-stats, .faq-item, .cta-premium-card, .reunion-widget-wrapper {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

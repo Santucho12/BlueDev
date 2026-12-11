@@ -17,7 +17,7 @@
  */
 
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@300..800&family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@700&display=swap');
 
 :root {
   /* ========================================
@@ -182,8 +182,6 @@
    resuelve donde se declara, así que no alcanza con cambiar solo los canales.
    El resto del sitio sigue con el tema oscuro de :root.
    ======================================== */
-.navbar,
-.hero-split,
 .about {
   --celeste-rgb: 106, 60, 255;    /* VIOLETA #6a3cff (acento principal sólido) */
   --celeste-2-rgb: 255, 47, 179;  /* MAGENTA #ff2fb3 (hover) */
@@ -261,39 +259,12 @@
 }
 
 /* El color de texto base se hereda de <body> (blanco del tema oscuro): acá pasa a tinta */
-.navbar,
-.hero-split,
 .about {
   color: var(--color-white);
 }
 
 
-
-/* Botón principal sobre el tema claro: degradé del logo con texto blanco real */
-.navbar .btn-primary,
-.hero-split .btn-primary {
-  --white-rgb: 255, 255, 255;
-  --color-white: rgb(255, 255, 255);
-  background:
-    linear-gradient(180deg, rgba(var(--white-rgb), 0.14), rgba(var(--white-rgb), 0) 42%),
-    var(--gradient-brand);
-  border-color: rgba(var(--on-accent-rgb), 0.35);
-}
-
-.navbar .btn-primary:hover,
-.hero-split .btn-primary:hover {
-  border-color: rgba(var(--on-accent-rgb), 0.6);
-}
-
-.hero-split .btn-secondary:hover {
-  background: rgba(var(--celeste-rgb), 0.08);
-  box-shadow: 0 16px 48px rgba(var(--ink-rgb), 0.12);
-}
-
-
 /* Tipografía Inter Tight en todo el navbar y el hero */
-.navbar, .navbar *,
-.hero-split, .hero-split *,
 .about, .about * {
   font-family: 'Inter Tight', 'Inter', sans-serif !important;
 }

@@ -35,6 +35,8 @@ class HolographicGlobe {
 
         // El globo NO gira hasta que la sección esté a la vista (se activa por IntersectionObserver)
         this.spinning = false;
+        // Solo se dibuja mientras el globo está en pantalla (ahorra GPU y deja fluido el scroll)
+        this.inView = false;
 
         this.init();
         this.animate();
@@ -58,6 +60,11 @@ class HolographicGlobe {
             });
         }, { threshold: 0.35 });
         obs.observe(target);
+
+        // Dibujar solo si alguna parte del globo está en pantalla
+        new IntersectionObserver((entries) => {
+            entries.forEach((entry) => { this.inView = entry.isIntersecting; });
+        }, { rootMargin: '200px 0px' }).observe(this.container);
     }
 
     init() {
@@ -283,6 +290,7 @@ class HolographicGlobe {
 
     animate() {
         requestAnimationFrame(() => this.animate());
+        if (!this.inView) return; // fuera de pantalla: no se calcula ni se dibuja
 
         // Solo gira cuando la sección está a la vista (this.spinning lo activa el observer)
         if (this.globeGroup && this.spinning) {
